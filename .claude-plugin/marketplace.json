@@ -1,7 +1,7 @@
 {
   "name": "chrischall",
   "owner": {
-    "name": "Chris Chall",
+    "name": "Chris Hall",
     "email": "chris.c.hall@gmail.com"
   },
   "metadata": {
@@ -16,7 +16,7 @@
       "description": "Booli.se real estate tools for Claude — search listings, sold prices, areas, and market stats via MCP",
       "version": "2.2.0",
       "author": {
-        "name": "Chris Chall"
+        "name": "Chris Hall"
       },
       "homepage": "https://github.com/chrischall/booli-mcp",
       "repository": "https://github.com/chrischall/booli-mcp",
