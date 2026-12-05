@@ -43,7 +43,8 @@
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "npm run typecheck && vitest run",
     "test:coverage": "npm run typecheck && vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "skills:check": "mcp-utils-skill-sections --check"
   },
   "dependencies": {
     "@chrischall/mcp-utils": "^3.13.0",

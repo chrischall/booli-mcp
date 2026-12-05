@@ -94,8 +94,8 @@ just a cleared Cloudflare session (any normal page view). Verified live
 - **Verify GraphQL fields against the live endpoint** before adding them
   (introspection is disabled; probe `/graphql` in a signed-in tab and read
   the validation errors — that's how every field here was pinned).
-- **Version** lives once in `src/version.ts` (`x-release-please-version`);
-  release-please bumps it + the manifests. Don't hand-bump.
+- **Versioning** (the version-carrying files, release-please, no hand-bumps)
+  follows `chrischall/workflows` `docs/fleet-conventions.md`.
 
 <!-- pr-workflow:v3 -->
 ## Pull requests & release notes
