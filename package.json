@@ -47,7 +47,7 @@
     "skills:check": "mcp-utils-skill-sections --check"
   },
   "dependencies": {
-    "@chrischall/mcp-utils": "^3.13.0",
+    "@chrischall/mcp-utils": "^3.13.1",
     "@chrischall/realty-core": "^0.6.2",
     "@fetchproxy/server": "^3.6.0",
     "@modelcontextprotocol/server": "^2.3.0",

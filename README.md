@@ -23,8 +23,9 @@ moves it fleet-wide; `BOOLI_WS_PORT` overrides it for this server only).
 
 ## Setup
 
-1. Install **ContextMint Bridge** from the Chrome Web Store or, for Safari,
-   the App Store (both list it as ContextMint Bridge). The fallback is the
+1. Install **ContextMint Bridge**. It will be listed under that name in the
+   Chrome Web Store and, for Safari, the App Store, but neither listing is
+   public yet. Until then, install it from the
    [releases page](https://github.com/nullnet-app/contextmint-bridge/releases):
    download the chrome zip, unzip it, and load it unpacked at
    `chrome://extensions` (Developer mode). Keep a **www.booli.se** tab open.
