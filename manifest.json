@@ -36,6 +36,7 @@
       "env": {
         "BOOLI_TRANSPORT": "${user_config.transport}",
         "BOOLI_WS_PORT": "${user_config.ws_port}",
+        "FETCHPROXY_WS_PORT": "${user_config.fetchproxy_ws_port}",
         "FETCHPROXY_WS_HOST": "${user_config.fetchproxy_ws_host}",
         "FETCHPROXY_IDENTITY_DIR": "${user_config.fetchproxy_identity_dir}"
       }
@@ -51,7 +52,13 @@
     "ws_port": {
       "type": "string",
       "title": "Bridge WebSocket port",
-      "description": "Optional. The fetchproxy fleet shares WS port 37149; leave blank to use it.",
+      "description": "Optional. Overrides the bridge WebSocket port for this server only; leave blank to use the fleet-wide port (FETCHPROXY_WS_PORT, else 37149).",
+      "required": false
+    },
+    "fetchproxy_ws_port": {
+      "type": "string",
+      "title": "Fleet bridge WebSocket port",
+      "description": "Optional. The fleet-wide bridge port every fetchproxy server shares (default 37149); BOOLI_WS_PORT wins when both are set. Leave blank.",
       "required": false
     },
     "fetchproxy_ws_host": {

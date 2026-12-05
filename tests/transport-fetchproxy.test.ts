@@ -118,7 +118,7 @@ describe('BooliFetchproxyTransport', () => {
 
   it('appends the remediation hint from a typed bridge error', async () => {
     const bridge = fakeBridge({
-      start: vi.fn(async () => { throw new FetchproxyBridgeDownError('extension offline'); }),
+      start: vi.fn(async () => { throw new FetchproxyBridgeDownError({ originalError: 'extension offline' }); }),
     });
     const t = new BooliFetchproxyTransport({ bridge });
     // bridgeErrorInfo() attaches an actionable hint for the typed error.
@@ -164,6 +164,34 @@ describe('BooliFetchproxyTransport', () => {
       new BooliFetchproxyTransport({ createServer: createServer as never }),
     ).toBeInstanceOf(BooliFetchproxyTransport);
   });
+
+  describe('port', () => {
+    const portSeen = (env: string | undefined, port?: number) => {
+      const saved = process.env.BOOLI_WS_PORT;
+      if (env === undefined) delete process.env.BOOLI_WS_PORT;
+      else process.env.BOOLI_WS_PORT = env;
+      try {
+        const createServer = vi.fn();
+        new BooliFetchproxyTransport({ createServer: createServer as never, ...(port !== undefined ? { port } : {}) });
+        return createServer.mock.calls[0]![0] as { port?: number };
+      } finally {
+        if (saved === undefined) delete process.env.BOOLI_WS_PORT;
+        else process.env.BOOLI_WS_PORT = saved;
+      }
+    };
+
+    it('passes no port when BOOLI_WS_PORT is unset, so the bridge honours FETCHPROXY_WS_PORT', () => {
+      expect(portSeen(undefined)).not.toHaveProperty('port');
+    });
+
+    it('passes BOOLI_WS_PORT when set', () => {
+      expect(portSeen('37150').port).toBe(37_150);
+    });
+
+    it('an explicit port option wins over the env', () => {
+      expect(portSeen('37150', 37_151).port).toBe(37_151);
+    });
+  });
 });
 
 describe('BooliFetchproxyTransport status', () => {
@@ -191,7 +219,10 @@ describe('BooliFetchproxyTransport — typed HTTP cause', () => {
     });
     const err = await new BooliFetchproxyTransport({ bridge })
       .graphql('q', {})
-      .catch((e: unknown) => e as Error);
+      .then(
+        () => { throw new Error('expected a rejection'); },
+        (e: unknown) => e as Error,
+      );
     expect(err.message).toContain('HTTP 500 via browser bridge');
     // Typed for the healthcheck's classifier: the status rides as `cause`.
     expect(err.cause).toBeInstanceOf(BridgeHttpStatusError);
@@ -208,7 +239,10 @@ describe('BooliFetchproxyTransport — CDN/WAF refusal page (mcp-host#1015)', ()
     const bridge = fakeBridge({ fetch: vi.fn(async () => ({ status: 403, body: CLOUDFRONT_403 })) });
     const err = await new BooliFetchproxyTransport({ bridge })
       .graphql('q', {})
-      .catch((e: unknown) => e as Error);
+      .then(
+        () => { throw new Error('expected a rejection'); },
+        (e: unknown) => e as Error,
+      );
     expect(err.cause).toBeInstanceOf(EdgeBlockedError);
     expect((err.cause as EdgeBlockedError).vendor).toBe('CloudFront');
     expect((err.cause as EdgeBlockedError).status).toBe(403);
@@ -219,7 +253,10 @@ describe('BooliFetchproxyTransport — CDN/WAF refusal page (mcp-host#1015)', ()
     const bridge = fakeBridge({ fetch: vi.fn(async () => ({ status: 403, body: '{"errors":[]}' })) });
     const err = await new BooliFetchproxyTransport({ bridge })
       .graphql('q', {})
-      .catch((e: unknown) => e as Error);
+      .then(
+        () => { throw new Error('expected a rejection'); },
+        (e: unknown) => e as Error,
+      );
     expect(err.cause).toBeInstanceOf(BridgeHttpStatusError);
   });
 });

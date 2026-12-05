@@ -146,7 +146,7 @@ describe('booli_healthcheck on the browser bridge', () => {
         fakeBridgeTransport(
           fakeBridgeHealth({
             lastExtensionMessageAt: null,
-            session: { state: 'pair_pending', pairCode: 'QX7P', extensionConnected: true },
+            session: { ...fakeBridgeHealth().session, state: 'pair_pending', pairCode: 'QX7P', extensionConnected: true },
           }),
         ),
     });
@@ -170,7 +170,7 @@ describe('booli_healthcheck on the browser bridge', () => {
       bridgeTransport: () =>
         fakeBridgeTransport(
           fakeBridgeHealth({
-            session: { state: 'extension_disconnected', pairCode: null, extensionConnected: false },
+            session: { ...fakeBridgeHealth().session, state: 'extension_disconnected', pairCode: null, extensionConnected: false },
           }),
         ),
     });

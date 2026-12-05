@@ -24,7 +24,13 @@
         },
         {
           "name": "BOOLI_WS_PORT",
-          "description": "Override the fetchproxy WebSocket port (the fleet shares 37149).",
+          "description": "Override the fetchproxy WebSocket port for this server only (default: FETCHPROXY_WS_PORT, else the fleet port 37149).",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "FETCHPROXY_WS_PORT",
+          "description": "The fleet-wide fetchproxy WebSocket port (default 37149); BOOLI_WS_PORT wins when both are set.",
           "isRequired": false,
           "format": "string"
         },

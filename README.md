@@ -18,16 +18,16 @@ Booli login is required — just a normal page view. All tools are read-only.
 
 `BOOLI_TRANSPORT` selects the path: `auto` (default — direct fetch first,
 browser-bridge fallback when walled), `fetchproxy` (always the bridge), or
-`direct`. The fetchproxy fleet shares WS port `37149` (`BOOLI_WS_PORT`).
+`direct`. The fetchproxy fleet shares WS port `37149` (`FETCHPROXY_WS_PORT`
+moves it fleet-wide; `BOOLI_WS_PORT` overrides it for this server only).
 
 ## Setup
 
-1. Install **ContextMint Bridge** from its
-   [releases page](https://github.com/nullnet-app/contextmint-bridge/releases) — Chrome: download
-   the chrome zip, unzip it, and load it unpacked at `chrome://extensions`
-   (Developer mode). Safari isn't available yet (it will ship inside the
-   ContextMint app, which has no public download), so use Chrome for now.
-   Keep a **www.booli.se** tab open.
+1. Install **ContextMint Bridge** from the Chrome Web Store or, for Safari,
+   the App Store (both list it as ContextMint Bridge). The fallback is the
+   [releases page](https://github.com/nullnet-app/contextmint-bridge/releases):
+   download the chrome zip, unzip it, and load it unpacked at
+   `chrome://extensions` (Developer mode). Keep a **www.booli.se** tab open.
 
    ContextMint Bridge is the fetchproxy browser extension under its new name,
    from the same maintainer — fetchproxy's own
@@ -38,7 +38,8 @@ browser-bridge fallback when walled), `fetchproxy` (always the bridge), or
    published beside it
    (`shasum -a 256 -c contextmint-bridge-chrome-<version>.zip.sha256`).
 2. On the first request, approve the one-time pairing prompt in ContextMint
-   Bridge.
+   Bridge: check that the 8-digit pair code (`NNNN-NNNN`) matches the
+   extension popup.
 3. Run `booli_healthcheck` to confirm the path is working. Its `transport`
    field says which leg served the probe (`direct` or `fetchproxy`) and,
    once the bridge exists, `bridge.session_state` says whether the

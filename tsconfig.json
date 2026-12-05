@@ -1,18 +1,8 @@
 {
+  "extends": "@chrischall/mcp-utils/tsconfig/base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "types": ["node"],
-    "outDir": "./dist",
-    "rootDir": "./src",
     "declaration": true,
-    "strict": true,
     "noUncheckedIndexedAccess": true,
-    "verbatimModuleSyntax": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true
-  },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist"]
+    "verbatimModuleSyntax": true
+  }
 }

@@ -1,0 +1,7 @@
+{
+  "extends": "@chrischall/mcp-utils/tsconfig/test.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true
+  }
+}

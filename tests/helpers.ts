@@ -91,7 +91,14 @@ export function fakeBridgeHealth(
     lastFailureReason: null,
     consecutiveFailures: 0,
     lastExtensionMessageAt: 1_756_850_326_000,
-    session: { state: 'linked', pairCode: null, extensionConnected: true },
+    session: {
+      state: 'linked',
+      pairCode: null,
+      extensionConnected: true,
+      unavailableCapabilities: [],
+      features: [],
+      platform: null,
+    },
     keepAlive: {
       enabled: true,
       intervalMs: 20_000,

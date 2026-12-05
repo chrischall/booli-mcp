@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { versionSyncTest } from './helpers.js';
+import { versionSyncTest } from '@chrischall/mcp-utils/test';
 
 const here = dirname(fileURLToPath(import.meta.url));
 

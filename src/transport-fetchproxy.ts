@@ -48,13 +48,6 @@ export class BridgeHttpStatusError extends Error {
 }
 
 /**
- * The whole fetchproxy fleet shares ONE concentrator port — the
- * ContextMint Bridge extension dials it, and servers host/peer-elect on it.
- * Never default to a "unique" port; override only for test isolation.
- */
-const DEFAULT_WS_PORT = 37_149;
-
-/**
  * The minimal slice of the fetchproxy transport this adapter drives —
  * narrow so tests can fake it without modelling the whole verb surface.
  * It structurally includes `runProbe` + `status()` (the
@@ -74,7 +67,12 @@ export interface BooliBridge extends BridgeHealthcheckTransport {
 export interface FetchproxyTransportOptions {
   /** Client version, forwarded to the bridge's status/banner. */
   version?: string;
-  /** Concentrator port. Default `BOOLI_WS_PORT` env, then 37149. */
+  /**
+   * Concentrator port. Default `BOOLI_WS_PORT` env; when that is unset no
+   * port is passed, so the bridge's own `FETCHPROXY_WS_PORT ?? 37149`
+   * default applies (the whole fleet shares ONE port — override only for
+   * test isolation).
+   */
   port?: number;
   /** Per-request bridge deadline in ms. Default 20000. */
   timeoutMs?: number;
@@ -99,7 +97,7 @@ export class BooliFetchproxyTransport implements BooliTransport {
     const bridge: BooliBridge =
       opts.bridge ??
       createFetchproxyTransport({
-        port: opts.port ?? readPortEnv('BOOLI_WS_PORT', DEFAULT_WS_PORT),
+        port: opts.port ?? readPortEnv('BOOLI_WS_PORT'),
         serverName: 'booli-mcp',
         version: opts.version ?? '0.0.0',
         // 'booli.se' matches www.booli.se (exact host or any subdomain).
