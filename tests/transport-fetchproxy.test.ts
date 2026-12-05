@@ -118,7 +118,7 @@ describe('BooliFetchproxyTransport', () => {
 
   it('appends the remediation hint from a typed bridge error', async () => {
     const bridge = fakeBridge({
-      start: vi.fn(async () => { throw new FetchproxyBridgeDownError('extension offline'); }),
+      start: vi.fn(async () => { throw new FetchproxyBridgeDownError({ originalError: 'extension offline' }); }),
     });
     const t = new BooliFetchproxyTransport({ bridge });
     // bridgeErrorInfo() attaches an actionable hint for the typed error.
@@ -219,7 +219,10 @@ describe('BooliFetchproxyTransport — typed HTTP cause', () => {
     });
     const err = await new BooliFetchproxyTransport({ bridge })
       .graphql('q', {})
-      .catch((e: unknown) => e as Error);
+      .then(
+        () => { throw new Error('expected a rejection'); },
+        (e: unknown) => e as Error,
+      );
     expect(err.message).toContain('HTTP 500 via browser bridge');
     // Typed for the healthcheck's classifier: the status rides as `cause`.
     expect(err.cause).toBeInstanceOf(BridgeHttpStatusError);
@@ -236,7 +239,10 @@ describe('BooliFetchproxyTransport — CDN/WAF refusal page (mcp-host#1015)', ()
     const bridge = fakeBridge({ fetch: vi.fn(async () => ({ status: 403, body: CLOUDFRONT_403 })) });
     const err = await new BooliFetchproxyTransport({ bridge })
       .graphql('q', {})
-      .catch((e: unknown) => e as Error);
+      .then(
+        () => { throw new Error('expected a rejection'); },
+        (e: unknown) => e as Error,
+      );
     expect(err.cause).toBeInstanceOf(EdgeBlockedError);
     expect((err.cause as EdgeBlockedError).vendor).toBe('CloudFront');
     expect((err.cause as EdgeBlockedError).status).toBe(403);
@@ -247,7 +253,10 @@ describe('BooliFetchproxyTransport — CDN/WAF refusal page (mcp-host#1015)', ()
     const bridge = fakeBridge({ fetch: vi.fn(async () => ({ status: 403, body: '{"errors":[]}' })) });
     const err = await new BooliFetchproxyTransport({ bridge })
       .graphql('q', {})
-      .catch((e: unknown) => e as Error);
+      .then(
+        () => { throw new Error('expected a rejection'); },
+        (e: unknown) => e as Error,
+      );
     expect(err.cause).toBeInstanceOf(BridgeHttpStatusError);
   });
 });

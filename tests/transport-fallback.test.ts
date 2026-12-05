@@ -10,7 +10,7 @@ import type { BridgeHealthcheckTransport } from '@chrischall/mcp-utils/fetchprox
 import { fakeBridgeHealth } from './helpers.js';
 
 function transportReturning(data: unknown): BooliTransport {
-  return { graphql: vi.fn(async () => ({ data }) as GraphQLResponse<unknown>) };
+  return { graphql: vi.fn(async () => ({ data }) as GraphQLResponse<unknown>) as BooliTransport['graphql'] };
 }
 function transportThrowing(err: unknown): BooliTransport {
   return { graphql: vi.fn(async () => { throw err; }) };
