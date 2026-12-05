@@ -164,6 +164,34 @@ describe('BooliFetchproxyTransport', () => {
       new BooliFetchproxyTransport({ createServer: createServer as never }),
     ).toBeInstanceOf(BooliFetchproxyTransport);
   });
+
+  describe('port', () => {
+    const portSeen = (env: string | undefined, port?: number) => {
+      const saved = process.env.BOOLI_WS_PORT;
+      if (env === undefined) delete process.env.BOOLI_WS_PORT;
+      else process.env.BOOLI_WS_PORT = env;
+      try {
+        const createServer = vi.fn();
+        new BooliFetchproxyTransport({ createServer: createServer as never, ...(port !== undefined ? { port } : {}) });
+        return createServer.mock.calls[0]![0] as { port?: number };
+      } finally {
+        if (saved === undefined) delete process.env.BOOLI_WS_PORT;
+        else process.env.BOOLI_WS_PORT = saved;
+      }
+    };
+
+    it('passes no port when BOOLI_WS_PORT is unset, so the bridge honours FETCHPROXY_WS_PORT', () => {
+      expect(portSeen(undefined)).not.toHaveProperty('port');
+    });
+
+    it('passes BOOLI_WS_PORT when set', () => {
+      expect(portSeen('37150').port).toBe(37_150);
+    });
+
+    it('an explicit port option wins over the env', () => {
+      expect(portSeen('37150', 37_151).port).toBe(37_151);
+    });
+  });
 });
 
 describe('BooliFetchproxyTransport status', () => {

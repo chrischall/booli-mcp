@@ -18,7 +18,8 @@ Booli login is required — just a normal page view. All tools are read-only.
 
 `BOOLI_TRANSPORT` selects the path: `auto` (default — direct fetch first,
 browser-bridge fallback when walled), `fetchproxy` (always the bridge), or
-`direct`. The fetchproxy fleet shares WS port `37149` (`BOOLI_WS_PORT`).
+`direct`. The fetchproxy fleet shares WS port `37149` (`FETCHPROXY_WS_PORT`
+moves it fleet-wide; `BOOLI_WS_PORT` overrides it for this server only).
 
 ## Setup
 

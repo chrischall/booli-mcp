@@ -9,10 +9,12 @@
  * So nothing here answers "what's new / due / on at home?" on its own, and
  * no tool is canonical.
  */
-const DOMAIN = 'home';
+import { mintMeta } from '@chrischall/mcp-utils/mint';
+
+const homeMeta = mintMeta('home');
 
 function lookup(aliases: string[]) {
-  return { mint: { domain: DOMAIN, intent: 'lookup', aliases } };
+  return homeMeta('lookup', { aliases });
 }
 
 /** `booli_search_areas`. */

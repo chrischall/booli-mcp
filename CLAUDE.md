@@ -43,7 +43,8 @@ just a cleared Cloudflare session (any normal page view). Verified live
   sticky fallback to the bridge on any edge block — a thin adapter over
   mcp-utils `createDirectFirstTransport` / `readTransportMode`.
   `BOOLI_TRANSPORT` = `direct` | `fetchproxy` | `auto` (default). Shared
-  fleet WS port **37149** (`BOOLI_WS_PORT`). Its `status()` reports the
+  fleet WS port **37149** (`FETCHPROXY_WS_PORT`, or `BOOLI_WS_PORT` for this
+  server only; no port is passed when `BOOLI_WS_PORT` is unset). Its `status()` reports the
   leg the next call rides (`mode: 'auto'`), and `bridgeTransport()` the
   bridge once the fallback has built it (plus `blocked_by` after a switch).
 - `src/tools/healthcheck.ts` — `booli_healthcheck` is the fleet's shared
@@ -70,7 +71,7 @@ just a cleared Cloudflare session (any normal page view). Verified live
   externalized. If you ever externalize it, make those imports lazy
   `await import()` behind the fetchproxy/auto path.
 - The env keys the server honours — `BOOLI_TRANSPORT`, `BOOLI_WS_PORT`,
-  `FETCHPROXY_WS_HOST`, `FETCHPROXY_IDENTITY_DIR` — are declared in
+  `FETCHPROXY_WS_PORT`, `FETCHPROXY_WS_HOST`, `FETCHPROXY_IDENTITY_DIR` — are declared in
   manifest.json and server.json, pinned by tests/manifest.test.ts.
 
 ## Data layer

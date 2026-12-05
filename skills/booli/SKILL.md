@@ -29,7 +29,7 @@ Booli login is needed — just a normal, Cloudflare-cleared page view.
 - `BOOLI_TRANSPORT` picks the path: `auto` (default — tries a direct fetch
   first, falls back to the bridge when walled), `fetchproxy` (always the
   bridge), `direct` (fail if walled). The fleet shares WS port **37149**
-  (`BOOLI_WS_PORT`).
+  (`FETCHPROXY_WS_PORT` fleet-wide, `BOOLI_WS_PORT` for this server only).
 - Run `booli_healthcheck` to confirm the path is working.
 
 ## Start with an area
