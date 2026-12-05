@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.1](https://github.com/chrischall/booli-mcp/compare/v2.2.0...v2.2.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* adopt mcp-utils 3.13 shared kit (brief view, mint hints, bridge port) ([#159](https://github.com/chrischall/booli-mcp/issues/159)) ([ab201e2](https://github.com/chrischall/booli-mcp/commit/ab201e2688a48390b7f014e9a55310daa8c3b223))
+* **deps:** bump @chrischall/mcp-utils ([#151](https://github.com/chrischall/booli-mcp/issues/151)) ([b265a57](https://github.com/chrischall/booli-mcp/commit/b265a579e6d2b2b46588b60075ed45d63dfd55b2))
+* **deps:** bump cross-spawn ([#158](https://github.com/chrischall/booli-mcp/issues/158)) ([383291b](https://github.com/chrischall/booli-mcp/commit/383291b79ae9dd353f79b21eccb240d0de5cb2bb))
+* **deps:** bump mcp-utils to 3.13.1 and address 3.13 kit review follow-ups ([#161](https://github.com/chrischall/booli-mcp/issues/161)) ([41f10a2](https://github.com/chrischall/booli-mcp/commit/41f10a2c7ad296b7d23dfd5c8d3ea8b9c9130f3f))
+* **deps:** bump mcp-utils to 3.13.2 and regenerate skill sections ([#162](https://github.com/chrischall/booli-mcp/issues/162)) ([e14710d](https://github.com/chrischall/booli-mcp/commit/e14710d3b74363d4cc5bf46de650bbc203aa713b))
+* **deps:** bump the production-dependencies group with 2 updates ([#153](https://github.com/chrischall/booli-mcp/issues/153)) ([15e7d6d](https://github.com/chrischall/booli-mcp/commit/15e7d6d63339b885d9d89b02c12039f6a56986ae))
+
 ## [2.2.0](https://github.com/chrischall/booli-mcp/compare/v2.1.11...v2.2.0) (2026-11-04)
 
 
