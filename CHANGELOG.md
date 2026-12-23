@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.2](https://github.com/chrischall/booli-mcp/compare/v2.2.1...v2.2.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump @chrischall/mcp-utils to 3.17.1 ([#168](https://github.com/chrischall/booli-mcp/issues/168)) ([a87e6bd](https://github.com/chrischall/booli-mcp/commit/a87e6bd3750c37de40b09f898a844cff245455f9))
+
 ## [2.2.1](https://github.com/chrischall/booli-mcp/compare/v2.2.0...v2.2.1) (2026-12-21)
 
 
