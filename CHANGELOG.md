@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.3](https://github.com/chrischall/booli-mcp/compare/v2.2.2...v2.2.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump @chrischall/mcp-utils to 3.17.2 and fetchproxy to 3.10.1 ([#172](https://github.com/chrischall/booli-mcp/issues/172)) ([5f9ddcf](https://github.com/chrischall/booli-mcp/commit/5f9ddcf649ab45e9c60ba0e0fa96fab4db86ab9b))
+* **deps:** bump the production-dependencies group with 2 updates ([#170](https://github.com/chrischall/booli-mcp/issues/170)) ([74b069c](https://github.com/chrischall/booli-mcp/commit/74b069cdd91ebd544ff4ccd4c84bdec0abb7bfb2))
+
 ## [2.2.2](https://github.com/chrischall/booli-mcp/compare/v2.2.1...v2.2.2) (2026-12-23)
 
 
